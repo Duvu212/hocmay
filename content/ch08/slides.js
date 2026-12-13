@@ -1,0 +1,33 @@
+COURSE[8].slides = {
+  "13": [
+    "Bài giảng về đánh giá của Thân Quang Khoát. Mục tiêu là ước lượng hiệu năng của mô hình đã học trên dữ liệu chưa gặp.",
+    "Hai phần chính là xác định cách đánh giá và lựa chọn đại lượng đo hiệu năng.",
+    "Tách ba câu hỏi: đánh giá mô hình đáng tin cậy thế nào, chọn siêu tham số thế nào và so hai thuật toán trên cùng điều kiện thế nào.",
+    "Phân tích lý thuyết xét giới hạn và giả thiết. Thực nghiệm đo trên dữ liệu và cần quy trình tái lập cùng tiêu chí đã chọn.",
+    "Đánh giá từ một tập D cần cả chiến lược chia dữ liệu lẫn hàm đo. Cùng một thuật toán có thể nhận điểm khác khi đổi một trong hai.",
+    "Train tạo mô hình, validation phản hồi cho lựa chọn, test đánh giá mô hình cuối. Tránh điều chỉnh tiếp sau khi thấy điểm test.",
+    "Hold-out, phân tầng, repeated hold-out, K-fold và leave-one-out khác nhau ở cách chọn mẫu và số lần fit.",
+    "Hai tập hold-out rời nhau. Slide minh họa 2/3 train và 1/3 test. Việc estimate đáng tin còn phụ thuộc test có đại diện cho dữ liệu cần dự đoán hay không.",
+    "Ví dụ dùng SVM để phân loại tin tức. Cần xác định tập train và tập đánh giá trước khi học từ vựng hay chọn tham số.",
+    "Phân tầng theo nhãn giữ gần tỷ lệ lớp ở hai phần. Nhãn hồi quy liên tục không thể được dùng trực tiếp như các lớp rời rạc.",
+    "Repeated hold-out chia ngẫu nhiên nhiều lần rồi lấy trung bình điểm. Một mẫu có thể vào test ở nhiều lượt hoặc không lượt nào.",
+    "K-fold chia D thành K tập rời nhau. Khi K=5 hoặc 10, mỗi mẫu làm validation đúng một lần trong chu kỳ. Có thể kết hợp phân tầng.",
+    "LOOCV có K=N, mỗi lượt train N−1 mẫu và kiểm định một mẫu. Đây là phép chia xác định theo từng mẫu, chi phí fit có thể rất lớn.",
+    "λ của Ridge và C của SVM là các siêu tham số. Chọn chúng là bài toán model selection, dùng dữ liệu ngoài phần fit tham số trong mỗi lượt.",
+    "Xác định tập ứng viên S và tiêu chí P. Fit từng ứng viên trên train, chấm trên validation, chọn ứng viên có P tốt nhất, sau đó fit lại.",
+    "Trong biểu đồ chọn C cho SVM, đường C=0,1 thấp rõ rệt so với nhóm C từ 1 trở lên. Các giá trị lớn trong nhóm sau có đường gần nhau.",
+    "Ba phần train, validation, test tách việc chọn cấu hình khỏi ước lượng hiệu năng. Sau khi chọn, có thể gộp train và validation để fit lại rồi chấm test.",
+    "Ngoài accuracy, cần xem thời gian, bộ nhớ và độ bền trước dữ liệu nhiễu hoặc thiếu giá trị. Ghi rõ chi phí đo ở train hay khi dự đoán.",
+    "Scalability hỏi chi phí thay đổi ra sao khi dữ liệu lớn lên. Interpretability hỏi người dùng có hiểu quyết định hay không. Complexity mô tả độ phức tạp mô hình học được.",
+    "Accuracy là số đúng chia số dự đoán trong phân lớp. Ví dụ hồi quy trên slide dùng trung bình sai số tuyệt đối giữa đầu ra dự đoán và giá trị thật.",
+    "Theo ma trận trên trang, hàng là thật và cột là dự đoán. Với lớp đang xét, đọc TP ở góc dương–dương, FN ở hàng dương và FP ở cột dương.",
+    "Precision chia TP cho số được dự đoán dương. Recall chia TP cho số dương theo nhãn thật. Chọn cùng một lớp dương cho hai phép tính.",
+    "Micro cộng TP, FP, FN của tất cả lớp trước khi chia. Macro tính từng tỷ lệ theo lớp rồi lấy trung bình với trọng số các lớp bằng nhau.",
+    "F1 là trung bình điều hòa $2PR/(P+R)$. Nếu P=1 và R=0,25 thì F1=0,4. Chỉ một đại lượng cao chưa đủ để cho F1 cao.",
+    "Trong ví dụ 10-fold, chọn SVM với C=1 và Random Forest 250 cây. Trên đồ thị bên phải SVM đạt khoảng 0,88 ở cuối đường và RF khoảng 0,82.",
+    "Trên 1.135 tin tức, 25.199 đặc trưng và 10 lớp, so các giá trị C ở cùng kích thước train. C=0,1 có đường thấp hơn nhóm các C còn lại trong thí nghiệm này.",
+    "Trong cấu hình thử của slide, kernel tuyến tính đạt gần 0,88 còn RBF gần 0,17 ở đầu mút phải. Kết luận phụ thuộc tiền xử lý và tham số đã dùng.",
+    "Bốn giới hạn cỡ dữ liệu là 1.135, 908, 681 và 454. Với 10-fold, cỡ train lớn nhất mỗi lượt chỉ xấp xỉ 90% số mẫu có sẵn. Phân biệt nó với số ghi trong chú giải.",
+    "Trang cuối ghi nguồn giảng viên và đơn vị. Có thể tự kiểm phần này bằng cách trình bày trọn quy trình chọn C và đánh giá trên test độc lập."
+  ]
+};
