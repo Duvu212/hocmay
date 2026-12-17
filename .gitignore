@@ -1,0 +1,5 @@
+# Repomix
+repomix-output.*
+repomix.config.*
+*.repomix.*
+update-repomix.bat
