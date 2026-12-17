@@ -7,24 +7,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "0",
-        "why": "Nút phải thuần mới đạt 0."
+        "why": "0 bit nghĩa là biết chắc nhãn. Ở đây vẫn có 30% mẫu thuộc lớp thứ hai."
       },
       {
         "text": "1",
-        "why": "Hai lớp phải cân bằng."
+        "why": "1 bit là cực đại cho hai lớp khi tỷ lệ là 50/50. Tỷ lệ 70/30 giúp đoán nhãn dễ hơn."
       },
       {
         "text": "Xấp xỉ 0,88 bit",
-        "why": "−0,7log₂0,7−0,3log₂0,3=0,3602+0,5211=0,8813 bit."
+        "why": "Đổi phần trăm thành 0,7 và 0,3. Ta có −0,7 log₂(0,7) ≈ 0,3602 và −0,3 log₂(0,3) ≈ 0,5211. Tổng 0,8813 bit làm tròn đến hai chữ số là 0,88 bit."
       },
       {
         "text": "Xấp xỉ 0,5 bit",
-        "why": "Thay tỷ lệ vào công thức cho giá trị lớn hơn 0,5."
+        "why": "Riêng phần đóng góp của lớp 30% đã hơn 0,5 bit. Còn phải cộng phần của lớp 70% nên tổng không thể gần 0,5."
       }
     ],
     "key": "C",
     "accept": "C",
-    "page": 20
+    "page": 20,
+    "guide": "Entropy đo mức khó đoán nhãn. Đơn vị bit yêu cầu log cơ số 2. Với mỗi lớp có tỷ lệ p, tính −p log₂ p rồi cộng các phần lại."
   },
   {
     "id": "5.2",
@@ -34,25 +35,26 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Gain càng lớn, thuộc tính càng có ích trong việc phân lớp",
-        "why": "Đúng theo tiêu chí giảm entropy tại nút trên tập train, nên không chọn A."
+        "why": "Phát biểu A đúng trong phạm vi nút đang xét. Gain lớn hơn nghĩa là biết thuộc tính giúp giảm bất định về nhãn nhiều hơn trên tập học. Vì đề hỏi ý sai nên loại A."
       },
       {
         "text": "Gain bằng entropy sau chia trừ entropy trước chia",
-        "why": "Sai. Gain bằng entropy trước chia trừ entropy sau chia có trọng số."
+        "why": "B đảo thứ tự phép trừ nên là phát biểu sai, cần chọn theo đề. Với bảng thời tiết dùng log tự nhiên, lấy entropy trước 0,6518 trừ mức sau chia 0,4807 được khoảng 0,1711 nat. Đảo lại sẽ ra số âm."
       },
       {
         "text": "ID3 chọn thuộc tính có gain nhỏ nhất",
-        "why": "Sai. ID3 tối đa hóa mức giảm entropy."
+        "why": "C cũng sai nên chọn riêng C vẫn được điểm. ID3 chọn gain lớn nhất. Nếu chọn nhỏ nhất, một thuộc tính không giúp gì với gain bằng 0 có thể thắng cả thuộc tính giúp tách lớp."
       },
       {
         "text": "Gain có thể bằng 0 nếu phân nhánh không làm giảm entropy",
-        "why": "Đúng. Giữ nguyên tỷ lệ lớp ở mọi nút con cho gain bằng 0."
+        "why": "D đúng nên không chọn. Nếu các nhánh đều giữ nguyên tỷ lệ lớp của nút cha, entropy trung bình sau chia bằng trước chia. Hiệu của chúng bằng 0."
       }
     ],
     "key": "B",
     "accept": "BC",
     "page": 20,
-    "note": "Bảng đáp án in ghi B. Cũng chấp nhận C vì cả hai đều là phát biểu sai."
+    "note": "Bảng đáp án in ghi B. Cũng chấp nhận C vì cả hai đều là phát biểu sai.",
+    "guide": "Đề yêu cầu chọn **phát biểu sai**. Gain là phần giảm của entropy, tức độ bất định về nhãn, khi biết cách mẫu được chia vào các nhánh. ID3 muốn mức giảm này lớn nhất."
   },
   {
     "id": "5.3",
@@ -62,24 +64,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Tất cả mẫu cùng lớp",
-        "why": "Một xác suất bằng 1, các xác suất còn lại bằng 0, nên 1−Σp²=0."
+        "why": "Khi tất cả cùng lớp, tỷ lệ lớp ấy là 1. Lấy 1 trừ tổng bình phương các tỷ lệ, ta được 1 − 1² = 0."
       },
       {
         "text": "Các lớp phân bố đều",
-        "why": "Đây là điểm cực đại với số lớp đã cho."
+        "why": "Phân bố đều giữa nhiều lớp làm nhãn lẫn nhau nhiều nhất. Ví dụ minh họa, hai lớp chia đều cho Gini = 1 − 2 × 0,5² = 0,5."
       },
       {
         "text": "Số mẫu bằng số lớp",
-        "why": "Không bảo đảm nút chứa một lớp duy nhất."
+        "why": "Ví dụ minh họa, hai mẫu thuộc hai lớp khác nhau có số mẫu bằng số lớp nhưng vẫn có thể rút trúng hai nhãn khác nhau."
       },
       {
         "text": "Tập rỗng",
-        "why": "Không thể lấy tỷ lệ lớp của tập rỗng."
+        "why": "Nút rỗng không có tổng số mẫu dương để tính tỷ lệ lớp. Đề chỉ xét nút có mẫu."
       }
     ],
     "key": "A",
     "accept": "A",
-    "page": 20
+    "page": 20,
+    "guide": "Gini là xác suất hai lần rút độc lập theo tỷ lệ lớp trong nút cho hai nhãn khác nhau. Hỏi khi nào chuyện đó không thể xảy ra."
   },
   {
     "id": "5.4",
@@ -89,24 +92,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Tăng tốc huấn luyện",
-        "why": "Cắt sau khi xây còn tốn thêm một bước."
+        "why": "Dừng chia sớm có thể tiết kiệm thời gian, nhưng hậu cắt tỉa còn phải xây cây rồi mới xét bỏ nhánh. Tốc độ không giải thích được cả hai cách."
       },
       {
         "text": "Giảm độ sâu, tránh quá khớp và cải thiện tổng quát hóa",
-        "why": "Loại nhánh chỉ giải thích vài mẫu nhiễu giúp giảm phương sai."
+        "why": "Bỏ nhánh bám nhiễu giúp cây bớt phức tạp và có thể dự đoán tốt hơn trên mẫu chưa thấy. Đó là cải thiện khả năng tổng quát hóa."
       },
       {
         "text": "Tăng số nút lá",
-        "why": "Cắt tỉa hợp bớt nhánh."
+        "why": "Thay một cây con bằng một lá sẽ giảm số lá ở phần đó. Muốn tăng số lá phải chia thêm."
       },
       {
         "text": "Giảm số thuộc tính",
-        "why": "Có thể là hệ quả phụ, mục tiêu chính là tổng quát hóa."
+        "why": "Một thuộc tính ở nhánh bị bỏ vẫn có thể xuất hiện ở nhánh khác. Cây được tỉa mà số thuộc tính dùng có thể giữ nguyên."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 20
+    "page": 20,
+    "guide": "Cắt tỉa là bỏ những nhánh ít giúp dự đoán mẫu mới. Hãy xét trường hợp cây tạo cả một nhánh chỉ để khớp một ngoại lệ."
   },
   {
     "id": "5.5",
@@ -116,24 +120,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Mode của mục tiêu",
-        "why": "Mode phù hợp với nhãn lớp."
+        "why": "Mode là giá trị xuất hiện nhiều nhất. Hai đích 1 và 3 không có giá trị nào xuất hiện nhiều hơn, nhưng vẫn có một dự đoán tối ưu duy nhất."
       },
       {
         "text": "Trung vị",
-        "why": "Tối ưu lỗi tuyệt đối."
+        "why": "Trung vị tối thiểu hóa tổng sai lệch tuyệt đối. Nó có thể trùng trung bình ở một số bộ số, nên cần nhìn loại lỗi trước."
       },
       {
         "text": "Trung bình cộng của mục tiêu",
-        "why": "Đạo hàm tổng bình phương phần dư bằng 0 tại trung bình."
+        "why": "Đạo hàm theo a là 2na − 2Σyᵢ với n là số mẫu trong lá. Cho đạo hàm bằng 0 được a = Σyᵢ/n. Với 1 và 3, dự đoán là 2."
       },
       {
         "text": "Giá trị lớn nhất",
-        "why": "Không tối ưu tổng bình phương sai lệch."
+        "why": "Nếu lấy số lớn nhất 3 cho lá có đích 1 và 3, tổng lỗi là 4 + 0 = 4. Dự đoán 2 chỉ chịu 1 + 1 = 2."
       }
     ],
     "key": "C",
     "accept": "C",
-    "page": 20
+    "page": 20,
+    "guide": "Mọi mẫu tới cùng một lá đều nhận một số a. Với lỗi bình phương, phải tìm a làm tổng các (yᵢ − a)² nhỏ nhất."
   },
   {
     "id": "5.6",
@@ -194,24 +199,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Luôn tạo cây nhị phân",
-        "why": "Thuộc tính hạng mục có thể tạo nhiều nhánh."
+        "why": "Trong bảng thời tiết, thuộc tính outlook có ba mức sunny, overcast, rainy nên một nút có thể sinh ba nhánh."
       },
       {
         "text": "Dùng Gini",
-        "why": "ID3 dùng entropy và gain."
+        "why": "Gini là tiêu chí thường dùng cho CART phân loại. ID3 so mức giảm entropy."
       },
       {
         "text": "Trực tiếp xử lý số liên tục không cần rời rạc",
-        "why": "ID3 gốc chia theo hạng mục."
+        "why": "Một biến liên tục có thể có rất nhiều giá trị riêng. Cần chia thành các khoảng trước hoặc bổ sung cơ chế tìm ngưỡng cho ID3 gốc."
       },
       {
         "text": "Chọn thuộc tính có gain lớn nhất",
-        "why": "Chọn phép chia làm entropy trung bình giảm nhiều nhất."
+        "why": "Tính entropy cha trừ trung bình entropy con theo tỷ lệ mẫu từng nhánh. Hiệu càng lớn, nhãn ở các nhánh càng dễ đoán, nên ID3 chọn gain lớn nhất."
       }
     ],
     "key": "D",
     "accept": "D",
-    "page": 21
+    "page": 21,
+    "guide": "ID3 gốc thử từng thuộc tính rời rạc và xem thuộc tính nào làm giảm nhiều nhất độ bất định của nhãn."
   },
   {
     "id": "5.8",
@@ -221,24 +227,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Không tạo được cây đa nhánh",
-        "why": "Chia theo giá trị hạng mục tạo được nhiều nhánh."
+        "why": "ID3 tạo một nhánh cho từng giá trị rời rạc. Khả năng tạo nhiều nhánh chính là điều dẫn tới vấn đề ở đây."
       },
       {
         "text": "Thiên về thuộc tính có nhiều giá trị",
-        "why": "Mã riêng cho từng mẫu tạo lá thuần dù khó dự đoán mẫu mới."
+        "why": "Mỗi nhánh một mẫu có entropy 0 nên gain bằng toàn bộ entropy cha. Thuộc tính nhiều giá trị có thể được ưu tiên chỉ vì chia tập học quá vụn."
       },
       {
         "text": "Yêu cầu chuẩn hóa dữ liệu",
-        "why": "Entropy dùng tần số lớp, không cần thang đo chuẩn."
+        "why": "Chuẩn hóa số về cùng thang không giải quyết được chuyện mỗi mã ứng với một người. ID3 xét các nhóm giá trị và tỷ lệ nhãn."
       },
       {
         "text": "Chỉ dùng cho hồi quy",
-        "why": "ID3 gốc giải phân loại."
+        "why": "ID3 gốc xây cây phân loại. Việc dự đoán một giá trị số ở lá thuộc bài toán cây hồi quy."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 21
+    "page": 21,
+    "guide": "Thử dùng mã khách hàng làm thuộc tính. Nếu mỗi mã chỉ có một mẫu, từng nhánh sẽ thuần dù mã gần như vô ích cho khách mới."
   },
   {
     "id": "5.9",
@@ -248,24 +255,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "CART tạo cây nhị phân",
-        "why": "Đúng, mỗi nút chia hai nhánh."
+        "why": "A mô tả đúng cấu trúc nhị phân. Mỗi câu hỏi chia mẫu vào hai phía, nên loại A khi tìm ý sai."
       },
       {
         "text": "CART dùng Gini cho phân lớp",
-        "why": "Đúng với tiêu chí Gini chuẩn."
+        "why": "B đúng với CART phân loại trong bài học. Gini đo độ lẫn nhãn ở nút, giúp so các phép chia. Vì thế không chọn B."
       },
       {
         "text": "CART không dùng được cho hồi quy",
-        "why": "Sai vì CART có thể tối ưu SSE cho biến đích liên tục."
+        "why": "C sai nên chọn C. Khi đích là số, CART có thể chia để giảm phương sai rồi trả trung bình đích tại lá nếu dùng lỗi bình phương."
       },
       {
         "text": "CART duyệt các điểm cắt của thuộc tính số đã sắp xếp",
-        "why": "Đúng, có thể thử ngưỡng giữa các giá trị liên tiếp."
+        "why": "D đúng nên loại. Sắp các giá trị số cho phép thử ngưỡng giữa hai giá trị phân biệt liên tiếp, nơi nhóm trái và phải thay đổi."
       }
     ],
     "key": "C",
     "accept": "C",
-    "page": 21
+    "page": 21,
+    "guide": "Đề tìm phát biểu **sai**. CART có cả cây phân loại và cây hồi quy. Hai loại cùng chia thành hai nhánh nhưng đánh giá phép chia theo mục tiêu khác nhau."
   },
   {
     "id": "5.10",
@@ -275,24 +283,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Information Gain",
-        "why": "Đo mức giảm entropy của nhãn phân loại."
+        "why": "Information Gain trong ID3 đo mức giảm entropy của nhãn lớp. Ở đây khoảng cách số học giữa các đích mới quyết định lỗi."
       },
       {
         "text": "Gini",
-        "why": "Gini cộng theo tỷ lệ lớp rời rạc. Với đầu ra số thực và squared loss, cần đo độ phân tán của y trong từng con."
+        "why": "Gini dựa vào tỷ lệ các lớp. Nếu chỉ đếm tần suất, hai đích 1 và 3 khác nhau chẳng kém 1 và 11 dù sai số bình phương rất khác."
       },
       {
         "text": "Reduction in Variance",
-        "why": "Tối đa hóa phương sai cha trừ phương sai con có trọng số, tương đương giảm SSE."
+        "why": "Reduction in Variance là phương sai cha trừ trung bình phương sai con có trọng số theo số mẫu. Với (1, 3) và (9, 11), phương sai từ 17 xuống (2 × 1 + 2 × 1)/4 = 1. Mức giảm là 16."
       },
       {
         "text": "Entropy của biến mục tiêu",
-        "why": "Không phải tiêu chí lỗi bình phương."
+        "why": "Chỉ tính entropy đích ở nút cha cho cùng một số ở mọi phép chia. Cần tính cả lỗi còn lại trong hai nhóm mới."
       }
     ],
     "key": "C",
     "accept": "C",
-    "page": 21
+    "page": 21,
+    "guide": "Ở cây hồi quy, quan tâm các giá trị y trong cùng lá cách xa trung bình lá bao nhiêu. Hãy so độ phân tán trước và sau chia."
   },
   {
     "id": "5.11",
@@ -302,24 +311,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "1 bit",
-        "why": "Cần hai lớp cân bằng."
+        "why": "Một bit ứng với hai khả năng ngang nhau. Một lớp duy nhất không tạo ra hai khả năng."
       },
       {
         "text": "0",
-        "why": "−1log₂1=0; các hạng xác suất 0 có giới hạn bằng 0."
+        "why": "Lớp duy nhất có xác suất 1. Entropy là −1 × log₂(1) = 0 bit vì 2⁰ = 1."
       },
       {
         "text": "0,5 bit",
-        "why": "Nút thuần không còn bất định."
+        "why": "0,5 bit vẫn biểu thị còn phân vân về nhãn. Đổi số mẫu mà vẫn giữ một lớp duy nhất sẽ không tạo bất định."
       },
       {
         "text": "Không xác định",
-        "why": "Quy ước 0log0=0 xử lý lớp vắng."
+        "why": "Xác suất của lớp có mặt tính được bình thường. Các lớp vắng mặt đóng góp 0 theo quy ước giới hạn của p log p khi p về 0."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 21
+    "page": 21,
+    "guide": "Khi mọi mẫu cùng nhãn, ta đã biết chắc nhãn trước khi rút mẫu. Entropy đo phần bất định còn lại."
   },
   {
     "id": "5.12",
@@ -329,24 +339,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Nút thuần hoặc hết thuộc tính để chia",
-        "why": "Trả nhãn duy nhất hoặc nhãn đa số nếu còn lẫn lớp."
+        "why": "Nút thuần chỉ có một lớp nên trả ngay lớp đó. Nếu hết thuộc tính mà vẫn lẫn nhãn, có thể dừng và trả nhãn đa số của nút."
       },
       {
         "text": "Luôn dừng ở độ sâu 3",
-        "why": "Độ sâu 3 là giới hạn tùy chọn."
+        "why": "Độ sâu 3 là giới hạn người dùng có thể đặt. Có nút đã thuần sau một lần chia, cũng có bài cần hơn ba lần."
       },
       {
         "text": "Mọi gain đều dương",
-        "why": "Vẫn còn phép chia giúp giảm bất định."
+        "why": "Gain dương nghĩa là vẫn có thể giảm độ bất định. Đây là lý do để xét chia tiếp khi còn được phép."
       },
       {
         "text": "Tập dữ liệu dưới 100 mẫu",
-        "why": "Không có ngưỡng bắt buộc 100."
+        "why": "Mốc 100 mẫu không phải điều kiện của ID3. Bảng thời tiết chỉ có 14 mẫu vẫn dựng được cây."
       }
     ],
     "key": "A",
     "accept": "A",
-    "page": 21
+    "page": 21,
+    "guide": "Tại mỗi nút, hỏi còn cần tách các nhãn lẫn nhau không và còn thuộc tính nào để hỏi nữa không."
   },
   {
     "id": "5.13",
@@ -356,24 +367,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Tổng entropy các con",
-        "why": "Thiếu trọng số và phép trừ khỏi entropy cha."
+        "why": "Cộng thẳng entropy con coi nhánh ít mẫu ngang nhánh nhiều mẫu và còn thiếu phép trừ từ entropy cha."
       },
       {
         "text": "Mức giảm entropy trung bình khi chia theo A",
-        "why": "So độ bất định cha với kỳ vọng entropy sau khi biết nhánh."
+        "why": "Nhân entropy mỗi nhánh với tỷ lệ mẫu đi vào nhánh rồi cộng. Lấy entropy cha trừ kết quả ấy sẽ được mức giảm trung bình do A."
       },
       {
         "text": "Entropy của thuộc tính A",
-        "why": "Gain đo thông tin về nhãn chứ không chỉ phân bố A."
+        "why": "Entropy của A chỉ xét tần suất các giá trị A. Một thuộc tính có nhiều giá trị vẫn có thể chẳng giúp gì nếu tỷ lệ nhãn ở mọi nhánh giống nhau."
       },
       {
         "text": "Tỷ lệ mẫu đúng",
-        "why": "Accuracy không tính entropy."
+        "why": "Tỷ lệ đúng cần so nhãn dự đoán với nhãn thật. Gain tính từ phân bố nhãn trước và sau chia, chưa cần dự đoán từng mẫu."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 21
+    "page": 21,
+    "guide": "Hãy đọc Gain(S,A) như lượng thông tin có thêm về nhãn khi biết giá trị của thuộc tính A."
   },
   {
     "id": "5.14",
@@ -383,24 +395,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "1 bit",
-        "why": "Chỉ chính xác ở tỷ lệ 50/50."
+        "why": "1 bit đúng khi chia đều 5 và 5. Hai nhóm ở đây gần cân bằng nên kết quả chỉ gần 1, cần tính trước khi làm tròn."
       },
       {
         "text": "0,97 bit",
-        "why": "−0,6log₂0,6−0,4log₂0,4≈0,4422+0,5288=0,9710."
+        "why": "Entropy bằng −0,6 log₂(0,6) − 0,4 log₂(0,4) ≈ 0,4422 + 0,5288 = 0,9710 bit. Làm tròn đến hàng phần trăm được 0,97 bit."
       },
       {
         "text": "0,88 bit",
-        "why": "Giá trị 0,88 bit ứng với 70/30. Ở tỷ lệ 60/40, hai lớp cân bằng hơn, entropy tăng đến khoảng 0,971 bit."
+        "why": "0,88 bit gần với kết quả của 7 và 3 mẫu ở BT 5.1. Tỷ lệ 6/4 cân bằng hơn nên độ bất định phải cao hơn."
       },
       {
         "text": "0,5 bit",
-        "why": "Không khớp kết quả từ hai tần suất."
+        "why": "Riêng nhóm 4 mẫu đã đóng góp khoảng 0,529 bit. Còn nhóm 6 mẫu đóng góp thêm hơn 0,44 bit."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 22
+    "page": 22,
+    "guide": "Tổng cộng 10 mẫu nên hai tỷ lệ là 6/10 = 0,6 và 4/10 = 0,4. Đơn vị bit yêu cầu dùng log₂."
   },
   {
     "id": "5.15",
@@ -410,24 +423,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Chỉ xây cây nhị phân",
-        "why": "Cho phép nhiều nhánh."
+        "why": "Với ba giá trị thời tiết, ID3 có thể tạo ba nhánh. Giới hạn hai nhánh thuộc về CART chuẩn."
       },
       {
         "text": "Không xử lý trực tiếp thuộc tính số liên tục",
-        "why": "Cần rời rạc hóa hoặc mở rộng bằng phép thử ngưỡng."
+        "why": "ID3 gốc thiếu bước tự tìm ngưỡng trên trục số. Có thể rời rạc hóa, tức chia chiều cao thành vài khoảng rồi dùng tên khoảng như các nhóm."
       },
       {
         "text": "Luôn tạo cây sâu",
-        "why": "Cây có thể sớm đạt nút thuần."
+        "why": "Nếu thuộc tính đầu tiên đã tách hoàn toàn các lớp, cây chỉ cần một lần chia. Vì vậy chữ “luôn” quá mạnh."
       },
       {
         "text": "Phải chuẩn hóa về [0,1]",
-        "why": "Không có yêu cầu đó ở phép tính gain."
+        "why": "Đổi thang về [0, 1] vẫn giữ các giá trị phân biệt. Chuẩn hóa không biến chúng thành vài khoảng rời rạc."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 22
+    "page": 22,
+    "guide": "ID3 gốc tạo nhánh theo từng giá trị rời rạc. Hãy hình dung điều gì xảy ra khi gần như mỗi người có một chiều cao đo khác nhau."
   },
   {
     "id": "5.16",
@@ -437,24 +451,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "0,375",
-        "why": "1−(3/4)²−(1/4)²=1−10/16=6/16."
+        "why": "Gini = 1 − (3/4)² − (1/4)² = 1 − 9/16 − 1/16 = 6/16 = 0,375. Đây là xác suất hai lần rút độc lập cho nhãn khác nhau."
       },
       {
         "text": "0,5",
-        "why": "Đây là Gini hai lớp cân bằng."
+        "why": "0,5 là mức cao nhất với hai lớp, đạt ở tỷ lệ 2/4 và 2/4. Nút này lệch về A."
       },
       {
         "text": "0,25",
-        "why": "Một trong bốn mẫu thuộc B nên $p_B=0.25$. Gini dùng cả hai lớp: $1-0.75^2-0.25^2=0.375$."
+        "why": "0,25 là tỷ lệ lớp B và cũng là tỷ lệ sai nếu luôn đoán A. Gini tính cả hai thứ tự rút A rồi B và B rồi A."
       },
       {
         "text": "0",
-        "why": "Nút còn lẫn lớp nên Gini dương."
+        "why": "Gini chỉ bằng 0 ở nút thuần. Một mẫu B vẫn khiến nhãn có thể khác nhau."
       }
     ],
     "key": "A",
     "accept": "A",
-    "page": 22
+    "page": 22,
+    "guide": "Đề có hai lớp với 3 mẫu A và 1 mẫu B. Tỷ lệ lấy trên tổng 4 mẫu, rồi bình phương **từng tỷ lệ** trước khi cộng."
   },
   {
     "id": "5.17",
@@ -464,24 +479,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Gini con có trọng số lớn hơn cha",
-        "why": "Không cho mức giảm impurity dương."
+        "why": "Nếu trung bình sau chia lớn hơn thì độ lẫn tăng. Với phép chia đúng cùng tập mẫu, gặp kết quả này nên kiểm tra lại trọng số."
       },
       {
         "text": "Gini con có trọng số nhỏ hơn cha",
-        "why": "Hai con thuần hơn xét trung bình theo kích thước."
+        "why": "Trong ví dụ 3A, 1B, Gini cha là 0,375. Chia ra 2A và 1A, 1B cho (2 × 0 + 2 × 0,5)/4 = 0,25. Mức giảm 0,125 cho thấy phép chia có ích."
       },
       {
         "text": "Hai con có số mẫu bằng nhau",
-        "why": "Chia cân bằng chưa chắc tách được nhãn."
+        "why": "Ví dụ minh họa, chia 2A, 2B thành hai nhóm đều 1A, 1B thì cân số lượng nhưng tỷ lệ lớp không đổi. Gini không giảm."
       },
       {
         "text": "Cả hai con có Gini 0,5",
-        "why": "Hai lớp khi đó còn hỗn tạp tối đa."
+        "why": "Với hai lớp, 0,5 ở cả hai con nghĩa là cả hai vẫn lẫn tối đa. Với nhiều lớp cũng phải so trung bình ấy với cha mới kết luận được."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 22
+    "page": 22,
+    "guide": "Gini càng nhỏ thì nhãn càng ít lẫn. So nút cha với trung bình Gini của hai con, trong đó mỗi con có trọng số bằng tỷ lệ mẫu của nó."
   },
   {
     "id": "5.18",
@@ -491,24 +507,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Luôn tạo ba nhánh",
-        "why": "CART thử các cách chia tập giá trị thành hai nhóm. Ba giá trị phân loại vẫn có thể chia một giá trị sang trái và hai sang phải."
+        "why": "Mỗi mức X, Y, Z một nhánh sẽ tạo ba nhánh như ID3, trái với cấu trúc nhị phân của CART."
       },
       {
         "text": "Chỉ chọn một giá trị cố định và so bằng",
-        "why": "Cần tìm phép chia tốt nhất trong các ứng viên."
+        "why": "Cố định sẵn một mức như X có thể bỏ lỡ phép tách tốt hơn ở Y hoặc Z. Cần so các ứng viên."
       },
       {
         "text": "Duyệt cách gộp thành hai nhóm",
-        "why": "So {X} với {Y,Z} và các phân hoạch khác theo tiêu chí impurity."
+        "why": "Ba cách khác nhau là X đối với {Y,Z}, Y đối với {X,Z}, Z đối với {X,Y}. Đảo trái phải vẫn là cùng phép chia. So độ lẫn nhãn sau chia để chọn."
       },
       {
         "text": "Bỏ thuộc tính vì không phải số",
-        "why": "Thuộc tính hạng mục có thể dùng phép chia theo tập giá trị."
+        "why": "Có thể hỏi “thuộc nhóm nào” mà không cần thứ tự số. Một số phần mềm đòi mã hóa đầu vào, nhưng điều đó không buộc bỏ biến."
       }
     ],
     "key": "C",
     "accept": "C",
-    "page": 22
+    "page": 22,
+    "guide": "CART đặt một câu hỏi có hai kết quả. Với dữ liệu hạng mục, câu hỏi là giá trị có thuộc một nhóm đã chọn không."
   },
   {
     "id": "5.19",
@@ -518,24 +535,25 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Giá trị xuất hiện nhiều nhất",
-        "why": "Mode tối ưu tỷ lệ đoán đúng khi phân lớp. Với hồi quy squared loss, lấy đạo hàm tổng bình phương theo hằng số lá cho ra trung bình."
+        "why": "Giá trị xuất hiện nhiều nhất bỏ qua độ xa của các đích khác. Đoán 1 cho tổng bình phương lỗi 36."
       },
       {
         "text": "Trung vị",
-        "why": "Tối ưu mất mát tuyệt đối."
+        "why": "Trung vị của 1, 1, 7 cũng là 1. Nó phù hợp với lỗi tuyệt đối, còn lỗi bình phương phạt mạnh điểm 7 ở xa."
       },
       {
         "text": "Trung bình các giá trị mục tiêu trong nút",
-        "why": "Tổng phần dư quanh trung bình bằng 0, đúng điều kiện cực tiểu SSE."
+        "why": "Trung bình của ba đích trong ví dụ minh họa là (1 + 1 + 7)/3 = 3. Tổng lỗi 4 + 4 + 16 = 24, nhỏ hơn khi đoán 1. Quy tắc chung là tổng đích chia số mẫu trong lá."
       },
       {
         "text": "Giá trị lớn nhất",
-        "why": "Đây chỉ là một cực trị."
+        "why": "Dự đoán 7 cho cả ba mẫu trong ví dụ sẽ chịu hai lỗi bình phương 36, tổng 72. Giá trị lớn nhất kéo dự đoán quá xa hai mẫu còn lại."
       }
     ],
     "key": "C",
     "accept": "C",
-    "page": 22
+    "page": 22,
+    "guide": "Chỉ dùng các đích y của mẫu học đi tới lá đang xét. Cây cần một số đại diện duy nhất làm tổng bình phương sai lệch nhỏ nhất. Ví dụ minh họa, xét một lá có các đích 1, 1, 7."
   },
   {
     "id": "5.20",
@@ -545,23 +563,24 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Phương sai hai con đều lớn",
-        "why": "Còn nhiều biến động trong từng vùng."
+        "why": "Nếu cả hai con vẫn phân tán mạnh thì lấy trung bình theo số mẫu vẫn còn nhiều sai số trong lá."
       },
       {
         "text": "Phương sai hai con đều nhỏ",
-        "why": "Chọn tổng có trọng số nhỏ nhất. Hai con đều bằng 0 cho mức giảm bằng toàn bộ phương sai cha."
+        "why": "B mô tả hướng cần tìm, hai nhóm càng đồng đều về đích càng tốt. Với 1, 3, 9, 11, phương sai cha là 17. Chia đôi thành (1, 3) và (9, 11) cho hai phương sai cùng bằng 1, giảm 16. Mức giảm đạt trọn 17 chỉ nếu cả hai con có phương sai 0."
       },
       {
         "text": "Phương sai trọng số của con lớn hơn cha",
-        "why": "Nếu phương sai có trọng số của con lớn hơn cha, lấy cha trừ con sẽ cho số âm, trái với mục tiêu giảm sai số nội nút."
+        "why": "Lấy phương sai cha trừ một số lớn hơn sẽ ra số âm. Khi dùng đúng trọng số và mẫu số là cỡ mỗi nhóm, phép chia không làm tăng phương sai trong nhóm tính trung bình."
       },
       {
         "text": "Một con bằng 0, con kia bằng phương sai cha",
-        "why": "Vẫn còn sai số ở con thứ hai."
+        "why": "Nếu một con có phương sai 0, con kia bằng cha và chiếm phần lớn số mẫu, trung bình sau chia vẫn gần bằng cha. Chỉ một con thuần chưa bảo đảm mức giảm lớn nhất."
       }
     ],
     "key": "B",
     "accept": "B",
-    "page": 23
+    "page": 23,
+    "guide": "Cố định nút cha thì muốn mức giảm lớn nhất, phải làm **trung bình phương sai con có trọng số** nhỏ nhất. Khi các nhánh lệch cỡ, cần tính con số này để so."
   }
 ];
