@@ -151,7 +151,7 @@ COURSE[1].quiz = [
       },
       {
         "text": "Ước lượng xác suất hậu nghiệm từ bằng chứng mới",
-        "why": "Với giả thuyết H và bằng chứng E có xác suất dương, $P(H\\mid E)=P(E\\mid H)P(H)/P(E)$. Trong ví dụ thư rác, thấy “mua” làm xác suất rác từ 0,2 thành 0,6 × 0,2 / 0,2 = 0,6."
+        "why": "Với giả thuyết H và bằng chứng E có xác suất dương, $P(H\\mid E)=P(E\\mid H)P(H)/P(E)$. Trong bài học, 20% thư là rác. Có 60% thư rác chứa “mua”, còn tỷ lệ chứa từ đó trong toàn bộ thư là 20%. Khi thấy “mua”, xác suất thư rác là (0,6 × 0,2)/0,2 = 0,6."
       },
       {
         "text": "Tối thiểu hóa MSE",
@@ -179,7 +179,7 @@ COURSE[1].quiz = [
       },
       {
         "text": "Tránh xác suất bằng 0 cho từ chưa xuất hiện trong một lớp",
-        "why": "Laplace cộng 1 cho từng từ trong từ vựng. Với 100 lượt từ và 20 từ khác nhau trong từ vựng, từ chưa gặp ở lớp này được (0 + 1)/(100 + 20) = 1/120 thay vì 0."
+        "why": "Làm mượt Laplace nghĩa là cộng 1 vào số lần gặp **mỗi** từ trong từ vựng ở từng lớp. Ví dụ minh họa, với 100 lượt từ trong lớp và từ vựng gồm 20 từ, từ chưa gặp ở lớp này có xác suất (0 + 1)/(100 + 20) = 1/120."
       },
       {
         "text": "Giảm số chiều vector",
@@ -193,7 +193,7 @@ COURSE[1].quiz = [
     "key": "B",
     "accept": "B",
     "page": 4,
-    "guide": "Naive Bayes nhân các xác suất của từ trong từng lớp. Chỉ một thừa số bằng 0 cũng làm mất toàn bộ bằng chứng ủng hộ lớp đó."
+    "guide": "Naive Bayes nhân các xác suất của từ trong từng lớp. Nếu một từ chưa từng xuất hiện trong thư rác, một thừa số bằng 0 sẽ làm cả tích bằng 0, dù các từ khác đều gợi ý thư rác."
   },
   {
     "id": "1.10",
@@ -375,15 +375,15 @@ COURSE[1].quiz = [
       },
       {
         "text": "Dịch tự động văn bản",
-        "why": "Hệ dịch tự động có thể học cách chọn từ theo ngữ cảnh từ các cặp câu song ngữ. Vì vậy B là một ứng dụng quen thuộc."
+        "why": "Hệ dịch tự động có thể học cách chọn từ theo ngữ cảnh từ các cặp câu song ngữ. Đây là ứng dụng quen thuộc của học máy, nên loại B."
       },
       {
         "text": "Biên dịch bằng cách tra từ điển thủ công",
-        "why": "Tra thủ công chỉ lấy nghĩa đã ghi trong từ điển. Nếu không rút kinh nghiệm từ các bản dịch, cách làm này đáp ứng đúng yêu cầu phủ định của đề."
+        "why": "Tra thủ công chỉ lấy nghĩa đã ghi trong từ điển. Không có bước nào học từ các bản dịch trước, nên chọn C khi đề hỏi cách làm không điển hình cho học máy."
       },
       {
         "text": "Phát hiện giao dịch gian lận",
-        "why": "Phát hiện gian lận có thể học từ những giao dịch đã xác minh để cảnh báo giao dịch mới. Đây cũng là ứng dụng điển hình."
+        "why": "Phát hiện gian lận có thể học từ những giao dịch đã xác minh để cảnh báo giao dịch mới. D cũng là ứng dụng điển hình nên không chọn."
       }
     ],
     "key": "C",

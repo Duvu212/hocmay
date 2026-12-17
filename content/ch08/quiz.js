@@ -363,7 +363,7 @@ COURSE[8].quiz = [
       },
       {
         "text": "Để tăng số mẫu dương gốc",
-        "why": "Phân tầng chỉ phân bổ lại số ca hiện có. Trong ví dụ 10 ca dương, tổng ở hai phần vẫn là 10."
+        "why": "Phân tầng chỉ phân bổ lại số ca hiện có. Nếu ban đầu có 10 ca dương, tổng ở hai phần vẫn là 10."
       }
     ],
     "key": "C",
@@ -501,7 +501,7 @@ COURSE[8].quiz = [
       13,
       17
     ],
-    "guide": "C điều khiển mức phạt vi phạm lề của SVM. Việc chọn C là một phần của quá trình học nên cần tách khỏi lần đo hiệu năng cuối."
+    "guide": "C điều khiển mức phạt vi phạm lề của SVM, tức chi phí khi mẫu ở quá gần biên hoặc bị phân sai. Việc chọn C là một phần của quá trình học nên cần tách khỏi lần đo hiệu năng cuối."
   },
   {
     "id": "dg15",

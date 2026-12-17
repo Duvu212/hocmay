@@ -15,7 +15,7 @@ COURSE[2].quiz = [
       },
       {
         "text": "Mean Squared Error",
-        "why": "Mean Squared Error (MSE) là trung bình bình phương sai số. Hai lần dự đoán lệch 1 và −3 cho (1² + (−3)²)/2 = 5. Hai dấu trái nhau không triệt tiêu."
+        "why": "Mean Squared Error (MSE) là trung bình bình phương sai số. Ví dụ minh họa, hai lần dự đoán lệch 1 và −3 cho (1² + (−3)²)/2 = 5. Hai dấu trái nhau không triệt tiêu."
       },
       {
         "text": "Accuracy",
@@ -25,7 +25,7 @@ COURSE[2].quiz = [
     "key": "C",
     "accept": "C",
     "page": 4,
-    "guide": "Với giá nhà hay cân nặng, dự đoán lệch bao nhiêu cũng quan trọng. Hãy tìm hàm phạt được độ lớn của sai số số học."
+    "guide": "Với giá nhà hay cân nặng, dự đoán lệch bao nhiêu cũng quan trọng. Hãy tìm hàm mất mát phạt dự đoán lệch xa nhiều hơn dự đoán lệch ít."
   },
   {
     "id": "1.11",
@@ -67,7 +67,7 @@ COURSE[2].quiz = [
       },
       {
         "text": "Dự báo giá trị liên tục",
-        "why": "Giá nhà thay đổi trên một thang liên tục. Với dữ liệu (50, 2, 8) của bài học, mô hình cho giá 75/7 ≈ 10,71 theo đơn vị của bảng."
+        "why": "Giá nhà thay đổi trên một thang liên tục. Với dữ liệu (50, 2, 8) của bài học, mô hình cho giá 3 × 50/70 + 46 × 2/7 − 4 × 8/7 = 75/7 ≈ 10,71 theo đơn vị của bảng."
       },
       {
         "text": "Giảm số lượng dữ liệu",
@@ -435,7 +435,7 @@ COURSE[2].quiz = [
       },
       {
         "text": "Validation error nhỏ nhất",
-        "why": "Trong ví dụ A, B, C có lỗi xác thực lần lượt là 26, 5 và 30, ta chọn mô hình B vì 5 nhỏ nhất. Nếu đổi sang độ chính xác thì chọn điểm lớn nhất."
+        "why": "Trong bài học, ba mô hình có lỗi xác thực lần lượt là 26, 5 và 30. Chọn mô hình thứ hai vì 5 nhỏ nhất. Nếu đề đổi sang độ chính xác thì chọn điểm lớn nhất."
       },
       {
         "text": "Test error lớn nhất",

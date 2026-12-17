@@ -11,36 +11,51 @@ function quizExample(ch, example) {
   const headers = example.columns
     .map((label) => '<th scope="col">' + rich(label) + "</th>")
     .join("");
-  const rows = example.rows.map(([label, ...values]) =>
-    '<tr><th scope="row">' + rich(label) + "</th>" +
-    values.map((v) => "<td>" + rich(v) + "</td>").join("") + "</tr>"
+  const rows = example.rows.map(
+    ([label, ...values]) =>
+      '<tr><th scope="row">' +
+      rich(label) +
+      "</th>" +
+      values.map((v) => "<td>" + rich(v) + "</td>").join("") +
+      "</tr>",
   );
   return (
     '<div class="quiz-example"><p>Ví dụ mở rộng từ mục <a href="' +
-    route(ch, "ly-thuyet", example.topic) + '">' + esc(example.title) +
-    "</a>. " + rich(example.intro) + "</p><table><thead><tr>" +
-    headers + "</tr></thead><tbody>" + rows.join("") +
-    "</tbody></table><p>" + rich(example.result) + "</p></div>"
+    route(ch, "ly-thuyet", example.topic) +
+    '">' +
+    esc(example.title) +
+    "</a>. " +
+    rich(example.intro) +
+    "</p><table><thead><tr>" +
+    headers +
+    "</tr></thead><tbody>" +
+    rows.join("") +
+    "</tbody></table><p>" +
+    rich(example.result) +
+    "</p></div>"
   );
 }
 function optionReasons(ch, q, choice) {
-  // Put the learner's choice and its correction next to each other.
-  const order = new Set([choice, ...q.accept, ...LETTERS.slice(0, q.options.length)]);
-  const reasons = [];
-  for (const letter of order) {
-    if (!letter) continue;
-    const option = q.options[LETTERS.indexOf(letter)];
-    if (!option) continue;
-    const accepted = q.accept.includes(letter);
-    const label = accepted ? "Được chấp nhận" : "Không được chấp nhận";
-    const selected = letter === choice ? "Bạn đã chọn · " : "";
-    reasons.push(
-      '<li class="' + (accepted ? "accepted" : "excluded") + '"><b>' +
-      letter + ". " + selected + label + "</b> " + rich(option.why) +
-      (letter === q.key ? quizExample(ch, q.example) : "") + "</li>"
-    );
-  }
-  return reasons.join("");
+  const letters = LETTERS.slice(0, q.options.length).split("");
+  // Show the chosen option first, then the accepted alternatives.
+  const priority = (letter) =>
+    letter === choice ? 0 : q.accept.includes(letter) ? 1 : 2;
+  return letters
+    .sort((a, b) => priority(a) - priority(b))
+    .map((letter) => {
+      const option = q.options[LETTERS.indexOf(letter)];
+      const accepted = q.accept.includes(letter);
+      const selected = letter === choice ? " · Bạn đã chọn" : "";
+      const verdict = accepted ? " · Được chấp nhận" : "";
+      return (
+        (accepted ? '<li class="accepted">' : "<li>") +
+        "<b>" + letter + ". " + rich(option.text) + selected + verdict + "</b> " +
+        rich(option.why) +
+        (letter === q.key ? quizExample(ch, q.example) : "") +
+        "</li>"
+      );
+    })
+    .join("");
 }
 function quizPanel(ch, questions, requested) {
   const run = activeRun(ch, requested);
@@ -213,9 +228,13 @@ function quizPanel(ch, questions, requested) {
         (right ? "good" : "warn") +
         '"><strong>' +
         svg(right ? "circle-check" : "circle-help") +
-        (choice ? "Bạn chọn " + esc(choice) + (right ? " · Chính xác" : " · Chưa đúng") : "Câu bỏ trống") +
-        " · Đáp án " +
-        accepted +
+        "<span>" +
+        (choice
+          ? "Bạn chọn " + esc(choice) + (right ? " · Chính xác" : " · Chưa đúng")
+          : "Câu bỏ trống") +
+        ' · <span class="answer-key">Đáp án ' +
+        esc(accepted) +
+        "</span></span>" +
         "</strong>" +
         (q.guide ? "<p>" + rich(q.guide) + "</p>" : "") +
         (q.note ? "<p>" + rich(q.note) + "</p>" : "") +
@@ -362,6 +381,10 @@ function wireQuiz(ch, questions) {
                 ? "input[name=choice]"
                 : ".question select";
           document.querySelector(focusTarget)?.focus({ preventScroll: true });
+          if (action === "check")
+            document.querySelector(".question .actions")?.scrollIntoView();
+          else if (action === "retry")
+            document.querySelector(".question")?.scrollIntoView();
         });
       }),
   );

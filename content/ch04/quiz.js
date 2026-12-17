@@ -39,7 +39,7 @@ COURSE[4].quiz = [
       },
       {
         "text": "Gain bằng entropy sau chia trừ entropy trước chia",
-        "why": "B đảo thứ tự phép trừ nên là phát biểu sai, cần chọn theo đề. Với bảng thời tiết dùng log tự nhiên, lấy entropy trước 0,6518 trừ mức sau chia 0,4807 được khoảng 0,1711 nat. Đảo lại sẽ ra số âm."
+        "why": "B là phát biểu sai nên chọn B theo đề. Phải lấy entropy trước chia trừ entropy trung bình sau chia. Với các số đã làm tròn của bảng thời tiết dùng log tự nhiên, ta được 0,6518 − 0,4807 = 0,1711 nat. B đảo thứ tự nên cho số âm."
       },
       {
         "text": "ID3 chọn thuộc tính có gain nhỏ nhất",
@@ -152,7 +152,7 @@ COURSE[4].quiz = [
       },
       {
         "text": "Không thể xử lý dữ liệu thiếu",
-        "why": "Khả năng xử lý ô trống tùy thuật toán và phần mềm. Ví dụ minh họa, khi thiếu thu nhập, một số cây dùng câu hỏi thay thế về nghề nghiệp nếu lúc huấn luyện nó chia các mẫu gần giống cách chia theo thu nhập. Cây vẫn rẽ nhánh dù ô thu nhập còn trống. Điền một mức thu nhập trước khi học là cách xử lý khác."
+        "why": "Cách xử lý ô trống tùy thuật toán và phần mềm. Ví dụ minh họa, khi thiếu thu nhập, một số cây có thể hỏi về nghề nghiệp thay thế. Điều kiện là lúc học, câu hỏi về nghề nghiệp đã chia các mẫu gần giống cách chia theo thu nhập. Cây vẫn rẽ nhánh dù ô thu nhập còn trống. Điền một mức thu nhập trước khi học là cách xử lý khác."
       },
       {
         "text": "Ngoại suy kém ngoài phạm vi huấn luyện",
@@ -160,13 +160,13 @@ COURSE[4].quiz = [
       },
       {
         "text": "Không thể hồi quy",
-        "why": "CART có cây phân loại trả về nhãn và cây hồi quy trả về số. Chẳng hạn, kết quả 10 ở lá phải trong ví dụ là một dự đoán số. Điều này bác bỏ nhận định cây không thể hồi quy."
+        "why": "CART có cây phân loại để dự đoán nhãn và cây hồi quy để dự đoán số. Ngay trong ví dụ hai nhánh ở phương án C, cây trả về số 10. Vậy điểm yếu nằm ở cách dự đoán ngoài khoảng đã học, dù cây vẫn làm được hồi quy."
       }
     ],
     "key": "C",
     "accept": "C",
     "page": 20,
-    "guide": "Cây vẫn dự đoán được một con số. Điều khó là dự đoán tiếp xu hướng khi đầu vào vượt xa khoảng đã học. Đó là bài toán **ngoại suy**.",
+    "guide": "Cây vẫn dự đoán được một con số. **Ngoại suy** là dự đoán khi đầu vào nằm ngoài khoảng đã học. Lúc đó, cây khó dự đoán tiếp xu hướng tăng hay giảm đã thấy trong dữ liệu.",
     "example": {
       "topic": "phuong-sai",
       "title": "CART hồi quy và Reduction in Variance",
@@ -245,7 +245,7 @@ COURSE[4].quiz = [
     "key": "B",
     "accept": "B",
     "page": 21,
-    "guide": "Thử dùng mã khách hàng làm thuộc tính. Nếu mỗi mã chỉ có một mẫu, từng nhánh sẽ thuần dù mã gần như vô ích cho khách mới."
+    "guide": "Ví dụ minh họa, thử dùng mã khách hàng làm thuộc tính. Nếu mỗi mã chỉ có một mẫu, từng nhánh sẽ thuần, tức chỉ có một lớp, dù mã gần như vô ích cho khách mới."
   },
   {
     "id": "5.9",
@@ -469,7 +469,7 @@ COURSE[4].quiz = [
     "key": "A",
     "accept": "A",
     "page": 22,
-    "guide": "Đề có hai lớp với 3 mẫu A và 1 mẫu B. Tỷ lệ lấy trên tổng 4 mẫu, rồi bình phương **từng tỷ lệ** trước khi cộng."
+    "guide": "Có 3 mẫu thuộc lớp A và 1 mẫu thuộc lớp B. Chỉ số Gini đo độ lẫn nhãn bằng 1 trừ tổng bình phương các tỷ lệ lớp. Mẫu số của mỗi tỷ lệ là 4."
   },
   {
     "id": "5.17",
@@ -567,7 +567,7 @@ COURSE[4].quiz = [
       },
       {
         "text": "Phương sai hai con đều nhỏ",
-        "why": "B mô tả hướng cần tìm, hai nhóm càng đồng đều về đích càng tốt. Với 1, 3, 9, 11, phương sai cha là 17. Chia đôi thành (1, 3) và (9, 11) cho hai phương sai cùng bằng 1, giảm 16. Mức giảm đạt trọn 17 chỉ nếu cả hai con có phương sai 0."
+        "why": "B mô tả đúng hướng. Các giá trị đích trong từng nhóm càng gần nhau càng tốt. Với 1, 3, 9, 11, phương sai cha là 17. Chia thành (1, 3) và (9, 11) cho hai phương sai cùng bằng 1. Mức giảm là 17 − (2 × 1 + 2 × 1)/4 = 16. Muốn biết đây có phải mức cao nhất, hãy so với mọi phép chia được phép."
       },
       {
         "text": "Phương sai trọng số của con lớn hơn cha",
@@ -581,6 +581,6 @@ COURSE[4].quiz = [
     "key": "B",
     "accept": "B",
     "page": 23,
-    "guide": "Cố định nút cha thì muốn mức giảm lớn nhất, phải làm **trung bình phương sai con có trọng số** nhỏ nhất. Khi các nhánh lệch cỡ, cần tính con số này để so."
+    "guide": "Cố định nút cha thì muốn mức giảm lớn nhất, phải làm **trung bình phương sai con có trọng số** nhỏ nhất. Trọng số mỗi nhánh là số mẫu của nhánh chia cho tổng số mẫu ở nút cha."
   }
 ];

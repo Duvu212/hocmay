@@ -25,7 +25,7 @@ COURSE[5].quiz = [
     "key": "C",
     "accept": "C",
     "page": 25,
-    "guide": "Viết sigmoid dưới dạng $1/(1+e^{-z})$. Với mọi z hữu hạn, số mũ ở mẫu số luôn dương, nên mẫu lớn hơn 1."
+    "guide": "Viết sigmoid dưới dạng $1/(1+e^{-z})$. Với mọi z hữu hạn, giá trị $e^{-z}$ luôn dương nên mẫu số lớn hơn 1."
   },
   {
     "id": "6.2",
@@ -67,7 +67,7 @@ COURSE[5].quiz = [
       },
       {
         "text": "Lồi theo tham số",
-        "why": "Với p là xác suất sigmoid, đạo hàm theo z là p − y, đạo hàm lần hai là p(1 − p) ≥ 0. Ghép với điểm tuyến tính rồi lấy trung bình vẫn giữ tính lồi."
+        "why": "Với p là xác suất sigmoid, đạo hàm theo z là p − y, đạo hàm lần hai là p(1 − p) ≥ 0. Nghĩa là độ dốc không giảm khi z tăng. Vì z tuyến tính theo tham số, lấy trung bình lỗi các mẫu vẫn cho một hàm lồi."
       },
       {
         "text": "Không phân biệt với MSE",
@@ -340,7 +340,7 @@ COURSE[5].quiz = [
       },
       {
         "text": "Rất xa đường biên",
-        "why": "Điểm ở xa có thể nằm sâu về phía lớp sai. Mô hình rất tự tin nhưng hiệu p − y vẫn lớn về độ lớn."
+        "why": "Điểm ở xa có thể nằm sâu về phía lớp sai. Khi đó mô hình rất tự tin nhưng trị tuyệt đối của p − y lại gần 1."
       },
       {
         "text": "Dự đoán xác suất rất gần nhãn thật",
@@ -466,7 +466,7 @@ COURSE[5].quiz = [
     "key": "D",
     "accept": "D",
     "page": 27,
-    "guide": "Đặt m = yᵢf(xᵢ), tức điểm số có xét nhãn. Khi m > 1, ràng buộc đã thỏa dư. Điều kiện bù trừ buộc hệ số đi với ràng buộc ấy bằng 0."
+    "guide": "Đặt m = yᵢf(xᵢ), tức điểm số có xét nhãn. Khi m > 1, điểm vượt yêu cầu về lề. Điều kiện bù trừ nói rằng một ràng buộc còn dư như vậy phải có hệ số đối ngẫu bằng 0."
   },
   {
     "id": "6.18",

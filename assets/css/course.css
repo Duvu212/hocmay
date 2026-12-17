@@ -1629,6 +1629,10 @@ caption {
 .question {
   max-width: 100%;
 }
+.question,
+.question .actions {
+  scroll-margin-top: calc(var(--head) + 12px);
+}
 .question fieldset {
   padding: 0;
   border: 0;
@@ -1695,6 +1699,9 @@ caption {
 }
 .question .callout p strong {
   display: inline;
+}
+.answer-key {
+  white-space: nowrap;
 }
 .quiz-example {
   margin: 12px 0;

@@ -239,7 +239,7 @@ COURSE[6].quiz = [
       },
       {
         "text": "Luôn giữ nguyên",
-        "why": "Khi một nhóm chứa nhiều vị trí khác nhau, thêm tâm có thể rút ngắn khoảng cách. Ví dụ từ 68 xuống 4 bác bỏ chữ “luôn”."
+        "why": "Hai điểm ở hai vị trí khác nhau phải chịu lỗi dương khi dùng chung một tâm. Nếu mỗi điểm có hẳn một tâm thì lỗi về 0. Vì vậy có trường hợp lỗi giảm hẳn."
       },
       {
         "text": "Tăng rồi giảm",
@@ -390,7 +390,7 @@ COURSE[6].quiz = [
     "key": "B",
     "accept": "B",
     "page": 31,
-    "guide": "Với hai tâm phân biệt, đường chia hai vùng gần tâm nhất là đường trung trực nối hai tâm. Hãy thử dùng một đường thẳng để bao riêng vòng trong."
+    "guide": "Với hai tâm phân biệt, ranh giới giữa hai vùng là đường trung trực của đoạn nối hai tâm. Hãy thử dùng một đường thẳng để bao riêng vòng trong."
   },
   {
     "id": "7.15",
@@ -400,11 +400,11 @@ COURSE[6].quiz = [
     "options": [
       {
         "text": "Tổng khoảng cách đến tâm",
-        "why": "Ví dụ minh họa, nhóm {0, 4} có tâm 2. Cộng khoảng cách thường cho 2 + 2 = 4, chưa phải inertia."
+        "why": "Cộng khoảng cách thường cho 2 + 2 = 4. Còn thiếu bước bình phương riêng từng khoảng cách trước khi cộng."
       },
       {
         "text": "Tổng bình phương khoảng cách đến tâm cụm",
-        "why": "Mỗi điểm góp bình phương khoảng cách tới tâm được gán. Ví dụ minh họa, hai điểm cách tâm 2 đơn vị cho 2² + 2² = 8 đơn vị bình phương."
+        "why": "Mỗi điểm góp bình phương khoảng cách tới tâm được gán. Nhóm trong ví dụ đóng góp 2² + 2² = 8 đơn vị bình phương vào inertia."
       },
       {
         "text": "Số lần lặp",
@@ -418,7 +418,7 @@ COURSE[6].quiz = [
     "key": "B",
     "accept": "B",
     "page": 31,
-    "guide": "Inertia trong K-means là WCSS. Hãy kiểm tra xem từng khoảng cách đã được bình phương trước khi cộng chưa."
+    "guide": "Inertia trong K-means là WCSS, tổng bình phương khoảng cách trong các cụm. Ví dụ minh họa, nhóm {0, 4} có tâm 2. Mỗi điểm cách tâm 2 đơn vị."
   },
   {
     "id": "7.16",
@@ -516,7 +516,7 @@ COURSE[6].quiz = [
       },
       {
         "text": "EM cho hỗn hợp Gaussian cầu",
-        "why": "Với các phân phối Gaussian hình cầu có phương sai bằng nhau và trọng số trộn bằng nhau, tâm gần nhất cho xác suất thuộc nhóm lớn nhất. Nếu thay bước gán xác suất của EM bằng chọn hẳn một nhóm rồi lấy trung bình, ta thu được hai bước K-means."
+        "why": "EM luân phiên ước lượng xác suất thuộc nhóm và cập nhật tham số nhóm. Nếu mỗi nhóm có phân phối hình chuông đối xứng mọi hướng, cùng phương sai và cùng xác suất ban đầu, tâm gần nhất cho xác suất thuộc nhóm lớn nhất. Chọn hẳn nhóm đó rồi lấy trung bình thay vì chia mức thuộc về nhiều nhóm, ta được hai bước K-means."
       },
       {
         "text": "SVM",
@@ -712,7 +712,7 @@ COURSE[6].quiz = [
       },
       {
         "text": "Điểm trong cụm nhưng xa tâm",
-        "why": "Một điểm ở xa giữa cụm vẫn có thể nối với nhiều lõi dọc một nhánh dài. DBSCAN không loại điểm theo độ xa tới tâm."
+        "why": "Một điểm ở tận đầu mút cụm dài vẫn có thể kề một lõi. DBSCAN xét kết nối cục bộ nên không loại điểm chỉ vì nó ở xa vùng giữa cụm."
       },
       {
         "text": "Core không có điểm biên",
@@ -804,7 +804,7 @@ COURSE[6].quiz = [
       },
       {
         "text": "Không ảnh hưởng",
-        "why": "Trong ví dụ của bài học, điểm 50 chỉ thấy mình ở ε = 2. Nâng ε lên 49 thì nó thấy cả điểm 1, xa nhất trong tập."
+        "why": "Trong ví dụ của bài học, điểm 50 chỉ thấy mình ở ε = 2. Ví dụ mở rộng từ mục DBSCAN, nếu nâng ε lên 49 thì nó thấy cả điểm 1, xa nhất trong tập."
       }
     ],
     "key": "B",

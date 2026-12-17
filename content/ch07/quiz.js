@@ -75,7 +75,7 @@ COURSE[7].quiz = [
       },
       {
         "text": "0,1",
-        "why": "0,1 là xác suất rút trúng một mẫu xác định trong một lần từ 10 mẫu. Để vắng cả 10 lần phải tính 0,9¹⁰ ≈ 0,349."
+        "why": "Ví dụ minh họa, nếu có 10 mẫu thì 0,1 là xác suất rút trúng một mẫu xác định trong một lần. Để vắng cả 10 lần phải tính 0,9¹⁰ ≈ 0,349."
       }
     ],
     "key": "C",
@@ -356,13 +356,13 @@ COURSE[7].quiz = [
       },
       {
         "text": "Không phụ thuộc ε",
-        "why": "Trọng số được tính từ chính tỷ lệ lỗi có trọng số. Chẳng hạn ε = 0,5 cho α = 0, còn ε = 0,1 cho α ≈ 1,1."
+        "why": "Trọng số được tính từ chính tỷ lệ lỗi có trọng số. Ví dụ minh họa, ε = 0,5 cho α = 0, còn ε = 0,1 cho α ≈ 1,1."
       }
     ],
     "key": "B",
     "accept": "B",
     "page": 36,
-    "guide": "Muốn trọng số phiếu α dương và hữu hạn, tỷ số (1 − ε)/ε trong log tự nhiên phải lớn hơn 1 và có mẫu số dương."
+    "guide": "Weak learner là bộ phân loại thành phần, có thể chỉ tốt hơn đoán ngẫu nhiên một chút. Muốn trọng số phiếu α dương và hữu hạn, tỷ số (1 − ε)/ε trong log tự nhiên phải lớn hơn 1 và ε phải dương."
   },
   {
     "id": "8.14",
@@ -468,7 +468,7 @@ COURSE[7].quiz = [
       },
       {
         "text": "AdaBoost",
-        "why": "AdaBoost cũng thêm mô hình tuần tự nhưng cách cơ bản tăng trọng số các mẫu phân sai và tính phiếu từ tỷ lệ lỗi. Đó không phải quy tắc tính lá vừa nêu."
+        "why": "AdaBoost cũng thêm mô hình tuần tự nhưng cách cơ bản tăng trọng số các mẫu phân sai và tính phiếu từ tỷ lệ lỗi. XGBoost dùng độ dốc và độ cong của hàm mất mát để xác định mức sửa ở mỗi lá."
       }
     ],
     "key": "C",

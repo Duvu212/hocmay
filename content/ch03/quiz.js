@@ -384,7 +384,7 @@ COURSE[3].quiz = [
       },
       {
         "text": "Andrew Ng",
-        "why": "Andrew Ng gắn với nghiên cứu và giảng dạy học máy hiện đại. Mô hình trong câu hỏi đã xuất hiện từ thập niên 1950."
+        "why": "Andrew Ng được biết đến qua các khóa học máy hiện đại. Câu hỏi tìm người đề xuất mô hình phân loại bằng dấu của tổng có trọng số từ thập niên 1950."
       }
     ],
     "key": "C",
@@ -432,7 +432,7 @@ COURSE[3].quiz = [
       },
       {
         "text": "Dấu của wᵀx",
-        "why": "Điểm dương cho nhãn +1, điểm âm cho −1. Với w = (−2, 1, 0) và x = (2, 3, 1), điểm −4 + 3 = −1 nên chọn lớp âm. Điểm bằng 0 nằm trên biên."
+        "why": "Điểm dương cho nhãn +1, điểm âm cho −1. Với w = (−2, 1, 0) và x = (2, 3, 1), điểm −4 + 3 = −1 nên chọn lớp âm. Điểm bằng 0 nằm trên biên và được gán +1 theo quy ước của bài học."
       },
       {
         "text": "Giá trị trung bình",
@@ -1118,6 +1118,6 @@ COURSE[3].quiz = [
     "key": "D",
     "accept": "D",
     "page": 18,
-    "guide": "Lượt xuôi cho hai kích hoạt ẩn 1 và 2, dự đoán ŷ = 1 + 2 = 3. Cần tính **đạo hàm** của J theo từng trọng số đầu ra. Với J = ½(y − ŷ)², ta có $\\partial J/\\partial \\hat y = \\hat y-y$ = 3 − 5 = −2."
+    "guide": "Lượt xuôi cho hai kích hoạt ẩn 1 và 2 vì ma trận đơn vị giữ nguyên đầu vào và ReLU giữ các số dương. Dự đoán là ŷ = 1 + 2 = 3. Cần tìm **đạo hàm** của J theo từng trọng số đầu ra. Với J = ½(y − ŷ)², ta có $\\partial J/\\partial \\hat y = \\hat y-y$ = 3 − 5 = −2."
   }
 ];
