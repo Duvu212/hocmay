@@ -6,6 +6,42 @@ function activeRun(ch, id) {
   const run = state.exams[ch];
   return run && (!id || run.ids.includes(id)) ? run : null;
 }
+function quizExample(ch, example) {
+  if (!example) return "";
+  const headers = example.columns
+    .map((label) => '<th scope="col">' + rich(label) + "</th>")
+    .join("");
+  const rows = example.rows.map(([label, ...values]) =>
+    '<tr><th scope="row">' + rich(label) + "</th>" +
+    values.map((v) => "<td>" + rich(v) + "</td>").join("") + "</tr>"
+  );
+  return (
+    '<div class="quiz-example"><p>Ví dụ mở rộng từ mục <a href="' +
+    route(ch, "ly-thuyet", example.topic) + '">' + esc(example.title) +
+    "</a>. " + rich(example.intro) + "</p><table><thead><tr>" +
+    headers + "</tr></thead><tbody>" + rows.join("") +
+    "</tbody></table><p>" + rich(example.result) + "</p></div>"
+  );
+}
+function optionReasons(ch, q, choice) {
+  // Put the learner's choice and its correction next to each other.
+  const order = new Set([choice, ...q.accept, ...LETTERS.slice(0, q.options.length)]);
+  const reasons = [];
+  for (const letter of order) {
+    if (!letter) continue;
+    const option = q.options[LETTERS.indexOf(letter)];
+    if (!option) continue;
+    const accepted = q.accept.includes(letter);
+    const label = accepted ? "Được chấp nhận" : "Không được chấp nhận";
+    const selected = letter === choice ? "Bạn đã chọn · " : "";
+    reasons.push(
+      '<li class="' + (accepted ? "accepted" : "excluded") + '"><b>' +
+      letter + ". " + selected + label + "</b> " + rich(option.why) +
+      (letter === q.key ? quizExample(ch, q.example) : "") + "</li>"
+    );
+  }
+  return reasons.join("");
+}
 function quizPanel(ch, questions, requested) {
   const run = activeRun(ch, requested);
   const filtered = run
@@ -177,10 +213,11 @@ function quizPanel(ch, questions, requested) {
         (right ? "good" : "warn") +
         '"><strong>' +
         svg(right ? "circle-check" : "circle-help") +
-        (right ? "Chính xác" : choice ? "Chọn chưa đúng" : "Câu bỏ trống") +
+        (choice ? "Bạn chọn " + esc(choice) + (right ? " · Chính xác" : " · Chưa đúng") : "Câu bỏ trống") +
         " · Đáp án " +
         accepted +
         "</strong>" +
+        (q.guide ? "<p>" + rich(q.guide) + "</p>" : "") +
         (q.note ? "<p>" + rich(q.note) + "</p>" : "") +
         (q.page
           ? sourceLink(
@@ -193,12 +230,8 @@ function quizPanel(ch, questions, requested) {
               "Khóa sách · " + q.key,
             )
           : "") +
-        '</div><h2 class="answer-heading">Giải thích từng phương án</h2><ul class="reasons">' +
-        q.options
-          .map(
-            (o, k) => "<li><b>" + LETTERS[k] + ".</b> " + rich(o.why) + "</li>",
-          )
-          .join("") +
+        '</div><h2 class="answer-heading">Giải thích từng phương án</h2>' +
+        '<ul class="reasons">' + optionReasons(ch, q, choice) +
         '</ul><a class="soft" href="' +
         route(ch, "ly-thuyet", q.topic) +
         '">' +

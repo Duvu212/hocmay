@@ -143,24 +143,48 @@ COURSE[4].quiz = [
     "options": [
       {
         "text": "Không thể phân lớp phi tuyến",
-        "why": "Các vùng chia lặp có thể xấp xỉ biên phi tuyến."
+        "why": "Cây có thể phân lớp phi tuyến bằng cách hỏi nhiều lần. Ví dụ minh họa, ta tô xanh vùng 1 < x ≤ 3 và tô đỏ hai bên. Một ngưỡng không tách được vùng xanh ở giữa. Cây hỏi x ≤ 1 trước, nếu không thì hỏi tiếp x ≤ 3. Ba vùng đỏ, xanh, đỏ đã được tách ra, nên chữ “không thể” trong A là sai."
       },
       {
         "text": "Không thể xử lý dữ liệu thiếu",
-        "why": "Có các biến thể và phương pháp xử lý giá trị thiếu."
+        "why": "Khả năng xử lý ô trống tùy thuật toán và phần mềm. Ví dụ minh họa, khi thiếu thu nhập, một số cây dùng câu hỏi thay thế về nghề nghiệp nếu lúc huấn luyện nó chia các mẫu gần giống cách chia theo thu nhập. Cây vẫn rẽ nhánh dù ô thu nhập còn trống. Điền một mức thu nhập trước khi học là cách xử lý khác."
       },
       {
         "text": "Ngoại suy kém ngoài phạm vi huấn luyện",
-        "why": "Mẫu ngoài vùng quan sát vẫn rơi vào lá với dự đoán hằng."
+        "why": "Lá là điểm cuối khi cây đã hỏi xong. Với sai số bình phương, cây hồi quy trả về trung bình các giá trị đích của mẫu huấn luyện trong lá. Dù x đi xa đến đâu, nếu vẫn đến lá ấy thì dự đoán vẫn như cũ. Vì thế cây khó kéo dài xu hướng tăng, dù một dự đoán ngoài khoảng học vẫn có thể đúng."
       },
       {
         "text": "Không thể hồi quy",
-        "why": "CART bao gồm cây hồi quy."
+        "why": "CART có cây phân loại trả về nhãn và cây hồi quy trả về số. Chẳng hạn, kết quả 10 ở lá phải trong ví dụ là một dự đoán số. Điều này bác bỏ nhận định cây không thể hồi quy."
       }
     ],
     "key": "C",
     "accept": "C",
-    "page": 20
+    "page": 20,
+    "guide": "Cây vẫn dự đoán được một con số. Điều khó là dự đoán tiếp xu hướng khi đầu vào vượt xa khoảng đã học. Đó là bài toán **ngoại suy**.",
+    "example": {
+      "topic": "phuong-sai",
+      "title": "CART hồi quy và Reduction in Variance",
+      "intro": "Giữ bốn giá trị đích y = 1, 3, 9, 11 của bài học. Ta đặt thêm x lần lượt là 1, 2, 3, 4 và cho cây chia đúng một lần. Đọc theo hàng thỏa điều kiện của x để tìm dự đoán.",
+      "columns": [
+        "Nhánh",
+        "x đã học",
+        "Trung bình y tại lá"
+      ],
+      "rows": [
+        [
+          "Trái, x ≤ 2,5",
+          "1 và 2",
+          "(1 + 3)/2 = 2"
+        ],
+        [
+          "Phải, x > 2,5",
+          "3 và 4",
+          "(9 + 11)/2 = 10"
+        ]
+      ],
+      "result": "Cả x = 5 và x = 50 đều lớn hơn 2,5 nên cùng đi sang phải và nhận 10. Cây đã học cách chia nhóm và lấy trung bình. Nó không có quy tắc tăng dự đoán khi x tăng thêm."
+    }
   },
   {
     "id": "5.7",

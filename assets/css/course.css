@@ -1683,7 +1683,39 @@ caption {
   padding: 0;
 }
 .reasons li {
-  margin: 0.6em 0;
+  margin: 1em 0;
+  max-width: 76ch;
+}
+.reasons li > b {
+  display: block;
+  color: var(--muted);
+}
+.reasons .accepted > b {
+  color: var(--ok);
+}
+.question .callout p strong {
+  display: inline;
+}
+.quiz-example {
+  margin: 12px 0;
+  padding: 1px 12px;
+  background: var(--soft);
+  border-radius: 8px;
+}
+.quiz-example table {
+  margin-block: 12px;
+}
+.quiz-example td,
+.quiz-example th {
+  padding: 6px;
+  border-color: var(--control);
+}
+.question legend,
+.option span,
+.question .callout,
+.reasons {
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 .question select {
   max-width: 100%;
